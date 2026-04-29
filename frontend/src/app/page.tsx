@@ -256,16 +256,24 @@ export default function Home() {
 
       {/* Mobile Tabs */}
       <div className="lg:hidden px-4 pt-4 shrink-0">
-        <div className="flex bg-slate-100 dark:bg-white/5 p-1 rounded-[16px]">
+        <div className={`flex p-1 rounded-[16px] ${isDarkMode ? "bg-white/5" : "bg-slate-200"}`}>
           <button
             onClick={() => setActiveTab('timeline')}
-            className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${activeTab === 'timeline' ? 'bg-white text-indigo-700 shadow-sm dark:bg-white/10 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
+            className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${
+              activeTab === 'timeline' 
+                ? (isDarkMode ? 'bg-white/10 text-indigo-400' : 'bg-white text-indigo-700 shadow-sm') 
+                : (isDarkMode ? 'text-white/40' : 'text-slate-800')
+            }`}
           >
             타임라인 ({clips.length})
           </button>
           <button
             onClick={() => setActiveTab('preview')}
-            className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${activeTab === 'preview' ? 'bg-white text-indigo-700 shadow-sm dark:bg-white/10 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
+            className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${
+              activeTab === 'preview' 
+                ? (isDarkMode ? 'bg-white/10 text-indigo-400' : 'bg-white text-indigo-700 shadow-sm') 
+                : (isDarkMode ? 'text-white/40' : 'text-slate-800')
+            }`}
           >
             미리보기 및 렌더링
           </button>
