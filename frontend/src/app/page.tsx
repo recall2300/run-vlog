@@ -43,14 +43,16 @@ interface RenderingJob {
   output_url?: string;
 }
 
+const API_BASE_URL = typeof window !== "undefined" ? `${window.location.protocol}//${window.location.hostname}:8000` : "http://localhost:8000";
+
 export default function Home() {
   const [clips, setClips] = useState<VideoClip[]>([]);
-  // 기본 모드를 라이트 모드로 하되 기기 설정에 맞춤
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [job, setJob] = useState<RenderingJob | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'timeline' | 'preview'>('timeline');
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -98,7 +100,7 @@ export default function Home() {
       formData.append("file", file);
 
       try {
-        const res = await fetch("http://localhost:8000/upload", {
+        const res = await fetch(`${API_BASE_URL}/upload`, {
           method: "POST",
           body: formData,
         });
@@ -147,7 +149,7 @@ export default function Home() {
     if (clips.length === 0) return;
 
     try {
-      const res = await fetch("http://localhost:8000/process", {
+      const res = await fetch(`${API_BASE_URL}/process`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -197,9 +199,13 @@ export default function Home() {
     if (job && (job.status === "processing" || job.status === "queued")) {
       interval = setInterval(async () => {
         try {
-          const res = await fetch(`http://localhost:8000/status/${job.job_id}`);
+          const res = await fetch(`${API_BASE_URL}/status/${job.job_id}`);
           const data = await res.json();
           setJob((prev) => ({ ...prev!, ...data }));
+          
+          if (data.status === "completed") {
+            setActiveTab('preview');
+          }
         } catch (err) {
           console.error("상태 확인 실패:", err);
         }
@@ -232,11 +238,27 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Mobile Tabs */}
+      <div className="lg:hidden flex shrink-0 border-b border-slate-200 dark:border-white/10">
+         <button 
+           onClick={() => setActiveTab('timeline')} 
+           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'timeline' ? 'border-b-2 border-indigo-500 text-indigo-500' : 'text-slate-400 dark:text-white/40'}`}
+         >
+           타임라인 ({clips.length})
+         </button>
+         <button 
+           onClick={() => setActiveTab('preview')} 
+           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'preview' ? 'border-b-2 border-indigo-500 text-indigo-500' : 'text-slate-400 dark:text-white/40'}`}
+         >
+           미리보기 및 렌더링
+         </button>
+      </div>
+
       {/* Main Content */}
       <div className="flex-1 max-w-screen-2xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 h-full overflow-hidden">
         
         {/* Left Column: Timeline */}
-        <div className="lg:col-span-7 flex flex-col h-full overflow-hidden">
+        <div className={`${activeTab === 'timeline' ? 'flex' : 'hidden'} lg:flex lg:col-span-7 flex-col h-full overflow-hidden`}>
           <div className="flex justify-between items-end mb-4 shrink-0 px-2">
              <div>
                 <h2 className="text-2xl font-black mb-1">타임라인</h2>
@@ -285,7 +307,7 @@ export default function Home() {
         </div>
 
         {/* Right Column: Export Settings & Preview */}
-        <div className="lg:col-span-5 h-full overflow-hidden flex flex-col">
+        <div className={`${activeTab === 'preview' ? 'flex' : 'hidden'} lg:flex lg:col-span-5 h-full overflow-hidden flex-col`}>
            <div className={`flex flex-col h-full p-6 rounded-[32px] border ${isDarkMode ? "bg-white/[0.02] border-white/5" : "bg-white border-slate-200 shadow-xl shadow-slate-200/40"}`}>
               
               <div className="flex items-center gap-3 mb-6 shrink-0">
