@@ -255,19 +255,21 @@ export default function Home() {
       </nav>
 
       {/* Mobile Tabs */}
-      <div className="lg:hidden flex shrink-0 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-black/50">
-         <button 
-           onClick={() => setActiveTab('timeline')} 
-           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'timeline' ? 'border-b-2 border-indigo-600 text-indigo-600 dark:border-indigo-500 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
-         >
-           타임라인 ({clips.length})
-         </button>
-         <button 
-           onClick={() => setActiveTab('preview')} 
-           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'preview' ? 'border-b-2 border-indigo-600 text-indigo-600 dark:border-indigo-500 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
-         >
-           미리보기 및 렌더링
-         </button>
+      <div className="lg:hidden px-4 pt-4 shrink-0">
+         <div className="flex bg-slate-100 dark:bg-white/5 p-1 rounded-[16px]">
+           <button 
+             onClick={() => setActiveTab('timeline')} 
+             className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${activeTab === 'timeline' ? 'bg-white text-indigo-600 shadow-sm dark:bg-white/10 dark:text-indigo-400' : 'text-slate-500 dark:text-white/40'}`}
+           >
+             타임라인 ({clips.length})
+           </button>
+           <button 
+             onClick={() => setActiveTab('preview')} 
+             className={`flex-1 py-2.5 text-sm font-black rounded-[12px] transition-all ${activeTab === 'preview' ? 'bg-white text-indigo-600 shadow-sm dark:bg-white/10 dark:text-indigo-400' : 'text-slate-500 dark:text-white/40'}`}
+           >
+             미리보기 및 렌더링
+           </button>
+         </div>
       </div>
 
       {/* Main Content */}
