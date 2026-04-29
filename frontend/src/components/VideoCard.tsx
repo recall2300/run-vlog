@@ -47,7 +47,7 @@ export default function VideoCard({ clip, isDarkMode, onUpdate, onRemove }: Vide
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const style = {
-    transform: CSS.Transform.toString(transform),
+    transform: CSS.Translate.toString(transform),
     transition,
     zIndex: isDragging ? 50 : 0,
   };
@@ -163,12 +163,12 @@ export default function VideoCard({ clip, isDarkMode, onUpdate, onRemove }: Vide
     <div
       ref={setNodeRef}
       style={style}
-      className={`group relative rounded-[28px] mb-4 overflow-hidden border transition-all duration-300 ${
-        isDragging ? "opacity-50 scale-95" : ""
+      className={`group relative rounded-[28px] mb-4 overflow-hidden border transition-colors duration-300 ${
+        isDragging ? "opacity-70 scale-100 shadow-2xl border-indigo-500 z-50 relative" : ""
       } ${
         isDarkMode 
           ? "bg-white/[0.02] border-white/5" 
-          : "bg-white border-slate-200 shadow-md"
+          : "bg-white border-slate-200 shadow-sm"
       }`}
     >
       <div className="flex flex-col sm:flex-row items-stretch sm:h-40">

@@ -255,16 +255,16 @@ export default function Home() {
       </nav>
 
       {/* Mobile Tabs */}
-      <div className="lg:hidden flex shrink-0 border-b border-slate-200 dark:border-white/10">
+      <div className="lg:hidden flex shrink-0 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-black/50">
          <button 
            onClick={() => setActiveTab('timeline')} 
-           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'timeline' ? 'border-b-2 border-indigo-500 text-indigo-500' : 'text-slate-400 dark:text-white/40'}`}
+           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'timeline' ? 'border-b-2 border-indigo-600 text-indigo-600 dark:border-indigo-500 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
          >
            타임라인 ({clips.length})
          </button>
          <button 
            onClick={() => setActiveTab('preview')} 
-           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'preview' ? 'border-b-2 border-indigo-500 text-indigo-500' : 'text-slate-400 dark:text-white/40'}`}
+           className={`flex-1 py-3 text-sm font-black transition-colors ${activeTab === 'preview' ? 'border-b-2 border-indigo-600 text-indigo-600 dark:border-indigo-500 dark:text-indigo-400' : 'text-slate-600 dark:text-white/40'}`}
          >
            미리보기 및 렌더링
          </button>
