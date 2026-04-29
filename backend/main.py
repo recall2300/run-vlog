@@ -225,7 +225,7 @@ async def run_render(job_id: str, request: ProcessRequest):
         if process.returncode == 0:
             jobs[job_id].update({
                 "status": "completed", "progress": 100, "message": "제작 완료!",
-                "output_url": f"http://localhost:8000/outputs/{output_filename}"
+                "output_url": f"/outputs/{output_filename}"
             })
         else:
             detailed_error = "\n".join(error_logs[-8:])
@@ -267,7 +267,7 @@ async def upload_video(file: UploadFile = File(...)):
         "width": int(v.get('width', 0)), "height": int(v.get('height', 0)),
         "fps": fps, "size": int(info['format'].get('size', 0)),
         "creation_time": creation_time,
-        "url": f"http://localhost:8000/uploads/{filename}"
+        "url": f"/uploads/{filename}"
     }
 
 @app.post("/process")
@@ -283,4 +283,4 @@ async def get_status(job_id: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8001)

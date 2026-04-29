@@ -43,7 +43,7 @@ interface RenderingJob {
   output_url?: string;
 }
 
-const API_BASE_URL = typeof window !== "undefined" ? `${window.location.protocol}//${window.location.hostname}:8000` : "http://localhost:8000";
+const API_BASE_URL = typeof window !== "undefined" ? `${window.location.protocol}//${window.location.hostname}:8001` : "http://localhost:8001";
 
 export default function Home() {
   const [clips, setClips] = useState<VideoClip[]>([]);
@@ -110,6 +110,7 @@ export default function Home() {
           {
             id: Math.random().toString(36).substr(2, 9),
             ...data,
+            url: data.url.startsWith('http') ? data.url : `${API_BASE_URL}${data.url}`,
             rotation: 0,
             start: 0,
             end: data.duration,
@@ -325,7 +326,7 @@ export default function Home() {
                   <div className="flex-1 flex flex-col items-center justify-between min-h-0 h-full">
                      <div className={`relative flex-1 min-h-0 w-full max-w-[280px] rounded-[20px] overflow-hidden bg-black border mb-4 shrink ${isDarkMode ? "border-white/10" : "border-slate-200 shadow-inner"}`}>
                         <video 
-                          src={job.output_url} 
+                          src={`${API_BASE_URL}${job.output_url}`} 
                           controls 
                           autoPlay 
                           className="absolute inset-0 w-full h-full object-contain"
@@ -333,7 +334,7 @@ export default function Home() {
                      </div>
                      <div className="flex flex-col gap-2 w-full shrink-0">
                         <button 
-                          onClick={() => handleDownload(job.output_url!)}
+                          onClick={() => handleDownload(`${API_BASE_URL}${job.output_url}`)}
                           disabled={isDownloading}
                           className="flex items-center justify-center gap-2 w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-[16px] font-bold shadow-lg shadow-indigo-600/20 transition-all active:scale-95 disabled:opacity-50"
                         >
