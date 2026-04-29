@@ -55,8 +55,14 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'timeline' | 'preview'>('timeline');
   const [overlapTime, setOverlapTime] = useState<number>(1.0);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 5, // 모바일 드래그 튕김 방지 및 스크롤 간섭 해결
+      },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
@@ -268,17 +274,20 @@ export default function Home() {
                 <p className={`text-xs font-medium ${isDarkMode ? "text-white/40" : "text-slate-500"}`}>순서를 드래그하여 변경하고 구간을 설정하세요.</p>
              </div>
              
-             <label className="group relative cursor-pointer active:scale-95 transition-all">
-                <input type="file" multiple accept="video/*" onChange={handleFileUpload} className="hidden" />
-                <div className="flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-[16px] font-bold shadow-md shadow-indigo-600/20 transition-all text-sm">
+             <div>
+                <input ref={fileInputRef} type="file" multiple accept="video/*" onChange={handleFileUpload} className="hidden" />
+                <button 
+                   onClick={() => fileInputRef.current?.click()}
+                   className="flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white rounded-[16px] font-bold shadow-md shadow-indigo-600/20 active:scale-95 transition-transform text-sm"
+                >
                    {isUploading ? (
                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                    ) : (
                      <Upload size={16} />
                    )}
                    <span>{isUploading ? "업로드 중..." : "미디어 추가"}</span>
-                </div>
-             </label>
+                </button>
+             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto pr-2 pb-10 scrollbar-hide">

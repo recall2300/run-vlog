@@ -173,7 +173,7 @@ export default function VideoCard({ clip, isDarkMode, onUpdate, onRemove }: Vide
     >
       <div className="flex flex-col sm:flex-row items-stretch sm:h-40">
         {/* Drag Handle */}
-        <div {...attributes} {...listeners} className={`h-8 sm:h-auto sm:w-8 flex items-center justify-center cursor-grab active:cursor-grabbing border-b sm:border-b-0 sm:border-r transition-colors ${isDarkMode ? "bg-white/[0.01] border-white/5 text-white/5 hover:text-white/20" : "bg-slate-50 border-slate-100 text-slate-300 hover:text-slate-500"}`}>
+        <div {...attributes} {...listeners} className={`touch-none h-8 sm:h-auto sm:w-8 flex items-center justify-center cursor-grab active:cursor-grabbing border-b sm:border-b-0 sm:border-r transition-colors ${isDarkMode ? "bg-white/[0.01] border-white/5 text-white/5 hover:text-white/20" : "bg-slate-50 border-slate-100 text-slate-300 hover:text-slate-500"}`}>
           <GripVertical size={14} className="rotate-90 sm:rotate-0" />
         </div>
 
