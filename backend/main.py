@@ -1,0 +1,227 @@
+import os
+import uuid
+import subprocess
+import json
+import asyncio
+import re
+from typing import List, Optional, Dict
+from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from fastapi.staticfiles import StaticFiles
+
+# --- Constants & Config ---
+UPLOAD_DIR = "uploads"
+OUTPUT_DIR = "outputs"
+FPS = 60
+COLOR_METADATA = {
+    "color_range": "1", # Limited
+    "color_primaries": "bt709",
+    "color_trc": "bt709",
+    "colorspace": "bt709",
+}
+
+app = FastAPI(title="울트라 비디오 에디터 API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+app.mount("/outputs", StaticFiles(directory=OUTPUT_DIR), name="outputs")
+
+# --- State Management ---
+jobs = {}
+
+# --- Models ---
+class ClipInfo(BaseModel):
+    id: str
+    filename: str
+    start_time: float
+    end_time: float
+    order: int
+    rotation: int
+
+class ProcessRequest(BaseModel):
+    clips: List[ClipInfo]
+    quality: Optional[str] = "original"
+    fps: int = 60
+
+# --- Helper Functions ---
+def get_video_info(path: str) -> Dict:
+    cmd = ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", path]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    return json.loads(result.stdout)
+
+class FFmpegEngine:
+    def __init__(self, clips: List[ClipInfo], target_w: int, target_h: int):
+        self.clips = sorted(clips, key=lambda x: x.order)
+        self.target_w = target_w
+        self.target_h = target_h
+        self.segment_h = target_h // 3
+        if self.segment_h % 2 != 0: self.segment_h -= 1
+        
+        self.inputs = []
+        self.clip_timings = self._calculate_timings()
+        self.total_duration = self.clip_timings[-1]["end"]
+
+    def _calculate_timings(self) -> List[Dict]:
+        timings = []
+        current_start = 0.0
+        for clip in self.clips:
+            duration = clip.end_time - clip.start_time
+            end = current_start + duration
+            timings.append({"start": current_start, "end": end, "duration": duration})
+            current_start = max(0, end - 1.0)
+        return timings
+
+    def build_filter_complex(self) -> str:
+        # 베이스 캔버스: 하드웨어 호환성을 위해 yuv420p를 마지막에 배치
+        filters = [f"color=c=black:s={self.target_w}x{self.target_h}:d={self.total_duration}:r={FPS},format=yuv420p[base]"]
+        
+        for i, (clip, timing) in enumerate(zip(self.clips, self.clip_timings)):
+            path = os.path.join(UPLOAD_DIR, clip.filename)
+            self.inputs.extend(["-ss", str(clip.start_time), "-t", str(timing["duration"]), "-i", path])
+            rem = i % 4
+            y_pos = self.segment_h if rem in [0, 2] else (0 if rem == 1 else 2 * self.segment_h)
+            rot = {90: "transpose=1,", 180: "transpose=2,transpose=2,", 270: "transpose=2,"}.get(clip.rotation, "")
+            
+            # [수정] 필터 안정화: scale에서 직접 컬러 매트릭스 변환 후 마지막에 format 배치
+            filters.append(
+                f"[{i}:v]{rot}scale={self.target_w}:{self.segment_h}:force_original_aspect_ratio=increase:"
+                f"out_color_matrix=bt709:out_range=tv,"
+                f"crop={self.target_w}:{self.segment_h},setsar=1,fps={FPS},setpts=PTS-STARTPTS+{timing['start']}/TB,"
+                f"format=yuv420p[v{i}_sync]"
+            )
+            prev = "base" if i == 0 else f"ov{i-1}"
+            filters.append(f"[{prev}][v{i}_sync]overlay=0:{y_pos}:enable='between(t,{timing['start']},{timing['end']})'[ov{i}]")
+            delay = int(timing["start"] * 1000)
+            filters.append(f"[{i}:a]aresample=async=1,adelay={delay}|{delay}[a{i}_sync]")
+
+        a_labels = "".join([f"[a{i}_sync]" for i in range(len(self.clips))])
+        filters.append(f"{a_labels}amix=inputs={len(self.clips)}:duration=longest[outa]")
+        return ";".join(filters)
+
+    def get_output_params(self, output_path: str) -> List[str]:
+        last_v = f"ov{len(self.clips)-1}"
+        return [
+            "-map", f"[{last_v}]", "-map", "[outa]",
+            "-c:v", "hevc_videotoolbox", 
+            "-b:v", "15M", # [수정] 에러 234 방지를 위해 고정 비트레이트 사용
+            "-pix_fmt", "yuv420p", # 명시적 픽셀 포맷 지정
+            "-color_range", COLOR_METADATA["color_range"],
+            "-color_primaries", COLOR_METADATA["color_primaries"],
+            "-color_trc", COLOR_METADATA["color_trc"],
+            "-colorspace", COLOR_METADATA["colorspace"],
+            "-tag:v", "hvc1",
+            "-c:a", "aac", "-b:a", "256k",
+            "-r", str(FPS),
+            "-movflags", "+faststart+write_colr",
+            output_path
+        ]
+
+async def run_render(job_id: str, request: ProcessRequest):
+    try:
+        jobs[job_id].update({"status": "processing", "progress": 1, "message": "하드웨어 엔진 최적화 중..."})
+        
+        first_clip = sorted(request.clips, key=lambda x: x.order)[0]
+        info = get_video_info(os.path.join(UPLOAD_DIR, first_clip.filename))
+        v = next(s for s in info['streams'] if s['codec_type'] == 'video')
+        orig_h = int(v['height']) if first_clip.rotation not in [90, 270] else int(v['width'])
+        target_h = orig_h if orig_h % 2 == 0 else orig_h - 1
+        target_w = int(target_h * 9 / 16)
+        if target_w % 2 != 0: target_w -= 1
+
+        engine = FFmpegEngine(request.clips, target_w, target_h)
+        filter_complex = engine.build_filter_complex()
+        output_filename = f"master_{job_id}_final.mp4"
+        output_path = os.path.join(OUTPUT_DIR, output_filename)
+        
+        ffmpeg_cmd = ["ffmpeg", "-y"] + engine.inputs + ["-filter_complex", filter_complex] + engine.get_output_params(output_path)
+
+        process = await asyncio.create_subprocess_exec(
+            *ffmpeg_cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+        
+        time_pattern = re.compile(r"time=(\d+):(\d+):(\d+\.\d+)")
+        buffer = ""
+        error_logs = []
+        
+        while True:
+            char = await process.stderr.read(1)
+            if not char: break
+            char_str = char.decode(errors='ignore')
+            
+            if char_str in ['\r', '\n']:
+                if buffer and "time=" not in buffer:
+                    error_logs.append(buffer)
+                    if len(error_logs) > 20: error_logs.pop(0)
+
+                match = time_pattern.search(buffer)
+                if match:
+                    h, m, s = map(float, match.groups())
+                    curr_time = h * 3600 + m * 60 + s
+                    progress = min(99, int((curr_time / engine.total_duration) * 100))
+                    jobs[job_id].update({
+                        "progress": max(1, progress), 
+                        "message": f"마스터링 중... ({progress}%)"
+                    })
+                buffer = ""
+            else:
+                buffer += char_str
+
+        await process.wait()
+        if process.returncode == 0:
+            jobs[job_id].update({
+                "status": "completed", "progress": 100, "message": "제작 완료!",
+                "output_url": f"http://localhost:8000/outputs/{output_filename}"
+            })
+        else:
+            detailed_error = "\n".join(error_logs[-8:])
+            jobs[job_id].update({
+                "status": "failed", 
+                "error": detailed_error,
+                "message": f"제작 실패 (에러: {process.returncode}). 장치 호환성 문제가 발생했습니다."
+            })
+
+    except Exception as e:
+        jobs[job_id].update({"status": "failed", "error": str(e), "message": "제작 실패: 시스템 내부 오류"})
+
+@app.post("/upload")
+async def upload_video(file: UploadFile = File(...)):
+    file_id = str(uuid.uuid4())
+    filename = f"{file_id}{os.path.splitext(file.filename)[1]}"
+    path = os.path.join(UPLOAD_DIR, filename)
+    with open(path, "wb") as b: b.write(await file.read())
+    info = get_video_info(path)
+    v = next((s for s in info['streams'] if s['codec_type'] == 'video'), None)
+    if not v: raise HTTPException(status_code=400, detail="Invalid video")
+    return {
+        "filename": filename, "duration": float(v.get('duration', info['format'].get('duration', 0))),
+        "width": int(v.get('width', 0)), "height": int(v.get('height', 0)),
+        "fps": eval(v.get('r_frame_rate', '0')), "size": int(info['format'].get('size', 0)),
+        "url": f"http://localhost:8000/uploads/{filename}"
+    }
+
+@app.post("/process")
+async def process_video(request: ProcessRequest, background_tasks: BackgroundTasks):
+    job_id = str(uuid.uuid4())
+    jobs[job_id] = {"status": "queued", "progress": 0, "message": "대기 중..."}
+    background_tasks.add_task(run_render, job_id, request)
+    return {"job_id": job_id}
+
+@app.get("/status/{job_id}")
+async def get_status(job_id: str):
+    return jobs.get(job_id, {"status": "not_found"})
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
