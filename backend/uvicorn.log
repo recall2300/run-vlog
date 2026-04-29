@@ -1,0 +1,107 @@
+INFO:     Started server process [55074]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57045 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57047 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57047 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57047 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57049 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57051 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57053 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57053 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57053 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57053 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57053 - "GET /uploads/76085b58-8b75-4e93-964e-0acecd1e1ff5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57055 - "GET /uploads/76085b58-8b75-4e93-964e-0acecd1e1ff5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57055 - "GET /uploads/76085b58-8b75-4e93-964e-0acecd1e1ff5.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57055 - "GET /uploads/76085b58-8b75-4e93-964e-0acecd1e1ff5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57057 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57059 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57059 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57059 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57061 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57063 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57063 - "GET /uploads/4c1cddec-1589-4eaf-be18-269c93ab1aa2.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57065 - "GET /uploads/4c1cddec-1589-4eaf-be18-269c93ab1aa2.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57065 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57067 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57067 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57067 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57069 - "GET /uploads/a12433df-2036-4d7e-91f7-d94db796e7a8.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57071 - "GET /uploads/a12433df-2036-4d7e-91f7-d94db796e7a8.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57071 - "GET /uploads/a12433df-2036-4d7e-91f7-d94db796e7a8.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57071 - "GET /uploads/a12433df-2036-4d7e-91f7-d94db796e7a8.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57073 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57075 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57075 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57075 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57077 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57079 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57079 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57079 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57043 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57081 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57083 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57083 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57083 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57083 - "GET /uploads/ea783c63-1589-4a57-afa1-4cbdf93a2845.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57085 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57087 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57089 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57089 - "GET /uploads/eaed7f11-f988-41de-8c44-de74626197a6.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57091 - "GET /uploads/4c1cddec-1589-4eaf-be18-269c93ab1aa2.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/4c1cddec-1589-4eaf-be18-269c93ab1aa2.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/4c1cddec-1589-4eaf-be18-269c93ab1aa2.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/1133de2b-7ba6-46e6-8d97-e4011ed35b6a.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/a12433df-2036-4d7e-91f7-d94db796e7a8.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/7c5d0db1-5304-483c-b630-f896d9379750.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57091 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57093 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57095 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57095 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57097 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57099 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57102 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57102 - "GET /uploads/c743303f-8976-4361-829f-6827c03e2dd5.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57104 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57104 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57106 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57106 - "GET /uploads/71ecd774-abc1-42e0-900d-e606531a2248.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57120 - "GET /uploads/260b8779-6bfb-4e0d-996b-12b4706fe489.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57122 - "GET /uploads/aefabebc-14a7-4c05-9de0-bc34767386bc.mp4 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57131 - "OPTIONS /process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "POST /process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57131 - "GET /status/5a49c8e3-214d-4d8c-ae97-12ec501c361c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /outputs/master_5a49c8e3-214d-4d8c-ae97-12ec501c361c_final.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:57136 - "GET /outputs/master_5a49c8e3-214d-4d8c-ae97-12ec501c361c_final.mp4 HTTP/1.1" 304 Not Modified
