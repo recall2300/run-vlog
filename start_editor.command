@@ -20,10 +20,11 @@ python3 main.py &
 BACKEND_PID=$!
 cd ..
 
-# 프론트엔드 서버 백그라운드 실행
-echo "🚀 프론트엔드 서버 (Next.js) 시작 중..."
+# 프론트엔드 서버 빌드 및 운영 모드(Production) 백그라운드 실행
+echo "🚀 프론트엔드 최적화 빌드 및 서버 (Next.js) 시작 중 (잠시만 기다려주세요)..."
 cd frontend
-npm run dev &
+npm run build
+npm start &
 FRONTEND_PID=$!
 cd ..
 

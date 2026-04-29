@@ -45,6 +45,7 @@ class ProcessRequest(BaseModel):
     clips: List[ClipInfo]
     quality: Optional[str] = "original"
     fps: int = 60
+    overlap_time: float = 1.0
 
 # --- Helper Functions ---
 async def get_video_info(path: str) -> Dict:
@@ -56,11 +57,12 @@ async def get_video_info(path: str) -> Dict:
     return json.loads(stdout)
 
 class FFmpegEngine:
-    def __init__(self, clips: List[ClipInfo], target_w: int, target_h: int, color_meta: Dict):
+    def __init__(self, clips: List[ClipInfo], target_w: int, target_h: int, color_meta: Dict, overlap_time: float = 1.0):
         self.clips = sorted(clips, key=lambda x: x.order)
         self.target_w = target_w
         self.target_h = target_h
         self.color_meta = color_meta
+        self.overlap_time = overlap_time
         self.segment_h = target_h // 3
         if self.segment_h % 2 != 0: self.segment_h -= 1
         
@@ -75,7 +77,7 @@ class FFmpegEngine:
             duration = clip.end_time - clip.start_time
             end = current_start + duration
             timings.append({"start": current_start, "end": end, "duration": duration})
-            current_start = max(0, end - 1.0)
+            current_start = max(0, end - self.overlap_time)
         return timings
 
     def build_filter_complex(self) -> str:
@@ -181,7 +183,7 @@ async def run_render(job_id: str, request: ProcessRequest):
             "pix_fmt": v.get("pix_fmt")
         }
 
-        engine = FFmpegEngine(request.clips, target_w, target_h, color_meta)
+        engine = FFmpegEngine(request.clips, target_w, target_h, color_meta, request.overlap_time)
         filter_complex = engine.build_filter_complex()
         output_filename = f"master_{job_id}_final.mp4"
         output_path = os.path.join(OUTPUT_DIR, output_filename)

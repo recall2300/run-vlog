@@ -53,6 +53,7 @@ export default function Home() {
   const [isInitialized, setIsInitialized] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [activeTab, setActiveTab] = useState<'timeline' | 'preview'>('timeline');
+  const [overlapTime, setOverlapTime] = useState<number>(1.0);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -163,7 +164,8 @@ export default function Home() {
             rotation: c.rotation
           })),
           quality: "original",
-          fps: 60
+          fps: 60,
+          overlap_time: overlapTime
         }),
       });
       const data = await res.json();
@@ -351,44 +353,61 @@ export default function Home() {
                      </div>
                   </div>
                 ) : (
-                  <div className="flex-1 flex flex-col h-full">
-                     <div className={`p-4 rounded-[16px] border shrink-0 ${isDarkMode ? "bg-white/[0.01] border-white/5" : "bg-slate-50 border-slate-100"}`}>
-                        <div className="flex items-center justify-between mb-2">
-                           <span className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? "text-white/40" : "text-slate-400"}`}>출력 규격</span>
-                           <span className="text-[10px] font-black text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded-md">자동 최적화</span>
+                  <div className="flex-1 flex flex-col">
+                     <div className="flex flex-col gap-4 mb-4 shrink-0">
+                        <div className={`p-4 rounded-[16px] border ${isDarkMode ? "bg-white/[0.01] border-white/5" : "bg-slate-50 border-slate-100"}`}>
+                           <div className="flex items-center justify-between mb-2">
+                              <span className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? "text-white/40" : "text-slate-400"}`}>출력 규격</span>
+                              <span className="text-[10px] font-black text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded-md">자동 최적화</span>
+                           </div>
+                           <div className="flex items-center gap-2 text-sm font-bold">
+                              <History size={16} className="text-indigo-500" />
+                              <span>원본 10-bit 색감 및 해상도 유지</span>
+                           </div>
                         </div>
-                        <div className="flex items-center gap-2 text-sm font-bold">
-                           <History size={16} className="text-indigo-500" />
-                           <span>원본 10-bit 색감 및 해상도 유지</span>
-                        </div>
-                     </div>
 
-                     <div className="flex-1 flex flex-col justify-end min-h-0 pt-4">
-                       {job ? (
-                        <div className={`p-5 rounded-[20px] border shrink-0 ${isDarkMode ? "bg-white/[0.01] border-white/5" : "bg-indigo-50 border-indigo-100"}`}>
-                           <div className="flex justify-between items-center mb-3">
-                              <span className="text-sm font-black text-indigo-500">{job.message}</span>
-                              <span className="text-sm font-black">{job.progress}%</span>
+                        <div className={`p-4 rounded-[16px] border ${isDarkMode ? "bg-white/[0.01] border-white/5" : "bg-slate-50 border-slate-100"}`}>
+                           <div className="flex items-center justify-between mb-2">
+                              <span className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? "text-white/40" : "text-slate-400"}`}>영상 오버랩 시간</span>
+                              <span className="text-[10px] font-black text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded-md">{overlapTime.toFixed(1)}초</span>
                            </div>
-                           <div className={`h-2 w-full rounded-full overflow-hidden ${isDarkMode ? "bg-white/10" : "bg-indigo-200"}`}>
-                              <div className="h-full bg-indigo-500 transition-all duration-500" style={{ width: `${job.progress}%` }} />
-                           </div>
+                           <input 
+                             type="range" 
+                             min="0" 
+                             max="3" 
+                             step="0.1" 
+                             value={overlapTime} 
+                             onChange={(e) => setOverlapTime(parseFloat(e.target.value))}
+                             className="w-full accent-indigo-500" 
+                           />
                         </div>
-                       ) : (
-                        <button 
-                          onClick={startRendering}
-                          disabled={clips.length === 0}
-                          className={`w-full py-4 shrink-0 rounded-[16px] font-black text-base shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2 ${
-                            clips.length > 0 
-                              ? "bg-indigo-600 text-white shadow-indigo-600/20 hover:bg-indigo-500" 
-                              : "bg-slate-200 text-slate-400 cursor-not-allowed dark:bg-white/5 dark:text-white/20 dark:border-white/5"
-                          }`}
-                        >
-                           <Play size={18} fill="currentColor" />
-                           <span>마스터 영상 제작하기</span>
-                        </button>
-                       )}
+
+                        {job ? (
+                           <div className={`p-5 rounded-[16px] border ${isDarkMode ? "bg-white/[0.01] border-white/5" : "bg-indigo-50 border-indigo-100"}`}>
+                              <div className="flex justify-between items-center mb-3">
+                                 <span className="text-sm font-black text-indigo-500">{job.message}</span>
+                                 <span className="text-sm font-black">{job.progress}%</span>
+                              </div>
+                              <div className={`h-2 w-full rounded-full overflow-hidden ${isDarkMode ? "bg-white/10" : "bg-indigo-200"}`}>
+                                 <div className="h-full bg-indigo-500 transition-all duration-500" style={{ width: `${job.progress}%` }} />
+                              </div>
+                           </div>
+                        ) : (
+                           <button 
+                             onClick={startRendering}
+                             disabled={clips.length === 0}
+                             className={`w-full py-4 rounded-[16px] font-black text-base shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2 ${
+                               clips.length > 0 
+                                 ? "bg-indigo-600 text-white shadow-indigo-600/20 hover:bg-indigo-500" 
+                                 : "bg-slate-200 text-slate-400 cursor-not-allowed dark:bg-white/5 dark:text-white/20 dark:border-white/5"
+                             }`}
+                           >
+                              <Play size={18} fill="currentColor" />
+                              <span>마스터 영상 제작하기</span>
+                           </button>
+                        )}
                      </div>
+                     <div className="flex-1"></div>
                   </div>
                 )}
               </div>
