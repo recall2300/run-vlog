@@ -1,48 +1,66 @@
 #!/bin/bash
-# 3단 VLOG 에디터 통합 실행 스크립트
-# 맥에서 이 파일을 더블 클릭하면 백엔드와 프론트엔드가 동시에 실행됩니다.
+# 3단 VLOG 에디터 통합 실행 스크립트 (Mac 전용)
+# 이 파일을 더블 클릭하거나 'sh start_editor.command'로 실행하세요.
 
-# 스크립트가 위치한 디렉토리로 이동
+# 1. 스크립트가 위치한 디렉토리로 이동
 cd "$(dirname "$0")"
+PROJECT_ROOT=$(pwd)
 
-echo "======================================"
-echo "    3단 VLOG 시스템을 시작합니다...   "
-echo "======================================"
+echo "===================================================="
+echo "    ✨ 3단 VLOG 비디오 에디터 시스템 시작 ✨    "
+echo "===================================================="
 
-# 기존에 켜져 있을 수 있는 포트 강제 종료 (8001, 3000)
-lsof -ti :8001 | xargs kill -9 2>/dev/null
-lsof -ti :3000 | xargs kill -9 2>/dev/null
+# 2. 기존 프로세스 정리 (포트 8001, 3000)
+echo "🧹 기존에 실행 중인 프로세스를 정리합니다..."
+lsof -ti:8001 | xargs kill -9 2>/dev/null
+lsof -ti:3000 | xargs kill -9 2>/dev/null
 
-# 백엔드 서버 백그라운드 실행
-echo "🚀 백엔드 서버 (FastAPI) 시작 중..."
-cd backend
-python3 main.py &
+# 3. 백엔드 서버 실행
+echo "🚀 [1/2] 백엔드 서버(FastAPI) 가동 중..."
+cd "$PROJECT_ROOT/backend"
+# 가상환경이 있다면 활성화 (선택 사항)
+# source venv/bin/activate 2>/dev/null
+python3 main.py > ../backend.log 2>&1 &
 BACKEND_PID=$!
-cd ..
 
-# 프론트엔드 서버 빌드 및 운영 모드(Production) 백그라운드 실행
-echo "🚀 프론트엔드 최적화 빌드 및 서버 (Next.js) 시작 중 (잠시만 기다려주세요)..."
-cd frontend
-npm run build
-npm start &
+# 4. 프론트엔드 서버 실행
+cd "$PROJECT_ROOT/frontend"
+if [ ! -d ".next" ]; then
+    echo "📦 [2/2] 프론트엔드 첫 빌드 진행 중 (최초 1회, 약 1분 소요)..."
+    npm run build
+else
+    echo "📦 [2/2] 프론트엔드 서버(Next.js) 가동 중..."
+fi
+
+npm start > ../frontend.log 2>&1 &
 FRONTEND_PID=$!
-cd ..
 
-# 서버가 뜰 때까지 약간 대기
-echo "⏳ 서버 준비를 기다리는 중 (5초)..."
+# 5. 접속 대기 및 자동 열기
+echo "⏳ 시스템 준비 중입니다... (약 5초)"
 sleep 5
 
-# 브라우저 열기 (http://localhost:3000)
-echo "🌐 브라우저를 엽니다..."
-open http://localhost:3000
+# 백엔드 생존 여부 확인
+if ps -p $BACKEND_PID > /dev/null; then
+    echo "✅ 백엔드: 정상 작동 중 (Port: 8001)"
+else
+    echo "❌ 백엔드: 시작 실패. backend.log를 확인하세요."
+fi
 
-echo "======================================"
-echo "✅ 실행이 완료되었습니다!"
-echo "종료하려면 이 터미널 창을 닫거나 (Cmd + Q), Ctrl + C 를 누르세요."
-echo "======================================"
+# 프론트엔드 생존 여부 확인
+if ps -p $FRONTEND_PID > /dev/null; then
+    echo "✅ 프론트엔드: 정상 작동 중 (Port: 3000)"
+    echo "🌐 브라우저를 엽니다: http://localhost:3000"
+    open http://localhost:3000
+else
+    echo "❌ 프론트엔드: 시작 실패. frontend.log를 확인하세요."
+fi
 
-# 이 터미널 세션이 닫힐 때 백그라운드 프로세스도 함께 죽도록 트랩 설정
-trap 'kill $BACKEND_PID $FRONTEND_PID; exit' SIGINT SIGTERM EXIT
+echo "===================================================="
+echo "💡 종료하려면 이 터미널 창을 닫거나 Ctrl+C를 누르세요."
+echo "===================================================="
+
+# 종료 시 백그라운드 프로세스 자동 살해
+trap "kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit" SIGINT SIGTERM EXIT
 
 # 프로세스 유지
 wait
