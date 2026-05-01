@@ -1,0 +1,36 @@
+INFO:     Started server process [75744]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65534 - "GET /uploads/3b44982a-1c9c-4cc7-9ea7-e9805140742f.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65532 - "GET /uploads/683eae95-e66c-4364-abd5-42c3e780bf34.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65533 - "GET /uploads/40766b7c-18ba-48c8-b757-4557b00f7a39.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65535 - "GET /uploads/71ed457a-355a-417b-b047-90daa69cc083.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65534 - "GET /uploads/3b44982a-1c9c-4cc7-9ea7-e9805140742f.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65532 - "GET /uploads/683eae95-e66c-4364-abd5-42c3e780bf34.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65533 - "GET /uploads/40766b7c-18ba-48c8-b757-4557b00f7a39.mp4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:65535 - "GET /uploads/71ed457a-355a-417b-b047-90daa69cc083.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42110 - "GET /uploads/97c54874-5900-49ae-bafc-1e7480f8bfed.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42094 - "GET /uploads/6edcadd1-1520-45d4-ad87-bae7455b0ad4.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42114 - "GET /uploads/3bc247cc-0c68-47ab-a3d0-a02955bb375b.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42122 - "GET /uploads/3bc247cc-0c68-47ab-a3d0-a02955bb375b.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42130 - "GET /uploads/6edcadd1-1520-45d4-ad87-bae7455b0ad4.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42120 - "GET /uploads/97c54874-5900-49ae-bafc-1e7480f8bfed.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42122 - "GET /uploads/3bc247cc-0c68-47ab-a3d0-a02955bb375b.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42130 - "GET /uploads/97c54874-5900-49ae-bafc-1e7480f8bfed.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42120 - "GET /uploads/6edcadd1-1520-45d4-ad87-bae7455b0ad4.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42136 - "GET /uploads/3bc247cc-0c68-47ab-a3d0-a02955bb375b.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42148 - "GET /uploads/6edcadd1-1520-45d4-ad87-bae7455b0ad4.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42154 - "GET /uploads/6edcadd1-1520-45d4-ad87-bae7455b0ad4.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42164 - "GET /uploads/3bc247cc-0c68-47ab-a3d0-a02955bb375b.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42166 - "GET /uploads/97c54874-5900-49ae-bafc-1e7480f8bfed.mp4 HTTP/1.1" 206 Partial Content
+INFO:     192.168.31.1:42178 - "GET /uploads/97c54874-5900-49ae-bafc-1e7480f8bfed.mp4 HTTP/1.1" 206 Partial Content
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     81.19.216.75:44029 - "GET / HTTP/1.1" 404 Not Found
+INFO:     194.50.235.132:14298 - "GET / HTTP/1.1" 404 Not Found
+INFO:     5.226.140.21:11186 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     69.5.169.43:9522 - "GET / HTTP/1.1" 404 Not Found
+INFO:     69.5.169.46:3062 - "GET /favicon.ico HTTP/1.1" 404 Not Found
